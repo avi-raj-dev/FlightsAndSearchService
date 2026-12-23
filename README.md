@@ -18,3 +18,4 @@
 }
 ```
  - Once you've added your dp congiq as listed above, go to src folder from your terminal and execute `npx sequelize db:create` 
+```
