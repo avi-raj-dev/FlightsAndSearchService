@@ -18,7 +18,7 @@ class CityService{
 
     async deleteCity(cityId){
         try{
-            const response= await this.cityResponse.deleteCity(cityId);
+            const response= await this.cityRepository.deleteCity(cityId);
             return response;
         }
         catch(error){
@@ -29,7 +29,7 @@ class CityService{
 
     async updateCity(cityId, data){
         try{
-            const city= await this.cityResponse.updtaeCity(cityId, data);
+            const city= await this.cityRepository.updateCity(cityId, data);
             return city;
         }
         catch(error){
@@ -40,7 +40,7 @@ class CityService{
 
     async getCity(cityId){
         try{
-            const city= await this.cityResponse.getCity(cityId);
+            const city= await this.cityRepository.getCity(cityId);
             return city;
         }
         catch(error){
