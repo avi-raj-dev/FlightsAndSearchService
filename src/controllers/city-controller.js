@@ -13,7 +13,7 @@ const create = async (req, res) => {
         return res.status(201).json({
             data: city,
             success: true,
-            message: 'Successfully created the city',
+            message: 'Successfully created the city.',
             err: {}
         });
     }
@@ -22,7 +22,7 @@ const create = async (req, res) => {
         return res.status(500).json({
             data: {},
             success: false,
-            message: 'Not able to create the city',
+            message: 'Not able to create the city.',
             err: error
         })
     }
@@ -35,7 +35,7 @@ const destroy = async (req, res) => {
         return res.status(200).json({
             data: response,
             success: true,
-            message: 'Successfully deleted the city',
+            message: 'Successfully deleted the city.',
             err: {}
         });
     }
@@ -44,7 +44,7 @@ const destroy = async (req, res) => {
         return res.status(500).json({
             data: {},
             success: false,
-            message: 'Not able to delete the city',
+            message: 'Not able to delete the city.',
             err: error
         })
     }
@@ -57,7 +57,7 @@ const get = async (req, res) => {
         return res.status(200).json({
             data: city,
             success: true,
-            message: 'Successfully fetched the city',
+            message: 'Successfully fetched the city.',
             err: {}
         });
     }
@@ -66,7 +66,7 @@ const get = async (req, res) => {
         return res.status(500).json({
             data: {},
             success: false,
-            message: 'Not able to get the city',
+            message: 'Not able to get the city.',
             err: error
         })
     }
@@ -79,7 +79,7 @@ const update = async (req, res) => {
         return res.status(200).json({
             data: city,
             success: true,
-            message: 'Successfully updated the city',
+            message: 'Successfully updated the city.',
             err: {}
         });
     }
@@ -88,15 +88,35 @@ const update = async (req, res) => {
         return res.status(500).json({
             data: {},
             success: false,
-            message: 'Not able to update the city',
+            message: 'Not able to update the city.',
             err: error
         })
     }
 }
 
+const getAll = async (req, res) => {
+    try{
+        const cities = await cityService.getAllCities();
+        return res.status(200).json({
+            data: cities,
+            success: true,
+            message: 'Successfully fetched all the cities.'
+        })
+    }
+    catch(error){
+        console.log(error);
+        return res.status(500).json({
+            data: {},
+            success: false,
+            message: 'Not able to fetch the cities.',
+            err: error
+        })
+    }
+}
 module.exports={
     create,
     destroy,
     get,
-    update
+    update,
+    getAll,
 }
