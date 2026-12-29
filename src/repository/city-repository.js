@@ -89,7 +89,7 @@ class CityRepository {
             return cities;
         }
         catch(error){
-            console.log("Something went wrong in service layer");
+            console.log("Something went wrong in repository layer");
             throw {error};
         }
     }
