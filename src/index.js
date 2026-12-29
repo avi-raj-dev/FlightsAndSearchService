@@ -23,7 +23,7 @@ const setupAndStartServer= async() => {
         //     ] 
         // })
         // console.log(airports);
-        if(process.env.SYNC_DB){
+        if(process.env.SYNC_DB==='true'){
             db.sequelize.sync({alter:true});
         }
         // const city= await City.findOne({
