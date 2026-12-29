@@ -36,3 +36,10 @@
 ### City -> id, name, craeted_at, updated_at
 ### Airport -> id, name, city_id, address, created_at, updated_at
   Relationship -> City has many airports and Airport belongs to a city(one to many).
+
+### To create model
+ -```npx sequelize model:generate --name City --attributes name:String```
+
+ expose an api that can add multiple cities in one go (maybe pass an array in request body no loops at all). 
+ Write a crud for airports.
+ Add an api in the city resource for getting all the airports of a city.
