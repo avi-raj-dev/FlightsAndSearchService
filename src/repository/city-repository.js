@@ -1,5 +1,5 @@
 const { Op } = require('sequelize');
-const { City } = require('../models/index');
+const { Airport, City } = require('../models/index');
 
 class CityRepository {
     async createCity({ name }){
@@ -87,6 +87,19 @@ class CityRepository {
             }
             const cities= await City.findAll();
             return cities;
+        }
+        catch(error){
+            console.log("Something went wrong in repository layer");
+            throw {error};
+        }
+    }
+
+    async getAirports(cityId){
+        try{
+            const city= await City.findByPk(cityId,{
+                include: [Airport]
+            });
+            return city;
         }
         catch(error){
             console.log("Something went wrong in repository layer");

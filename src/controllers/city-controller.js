@@ -134,6 +134,28 @@ const getAll = async (req, res) => {
         })
     }
 }
+
+const getAirports = async (req, res) => {
+    try{
+        const city= await cityService.getAirports(req.params.id);
+        return res.status(200).json({
+            data: city,
+            success: true,
+            message: 'Successfully fetched the city.',
+            err: {}
+        });
+    }
+    catch(error){
+        console.log(error);
+        return res.status(500).json({
+            data: {},
+            success: false,
+            message: 'Not able to get the city.',
+            err: error
+        })
+    }
+}
+
 module.exports={
     create,
     Bulkcreate,
@@ -141,4 +163,5 @@ module.exports={
     get,
     update,
     getAll,
+    getAirports
 }

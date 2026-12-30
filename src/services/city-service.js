@@ -70,6 +70,17 @@ class CityService{
             throw {error};
         }
     }
+
+    async getAirports(cityId){
+        try{
+            const city= await this.cityRepository.getAirports(cityId);
+            return city;
+        }
+        catch(error){
+            console.log("Something went wrong in service layer");
+            throw {error};
+        }
+    }
 }
 
 module.exports=CityService;

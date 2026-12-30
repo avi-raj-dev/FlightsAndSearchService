@@ -40,4 +40,4 @@
 ### To create model
  -```npx sequelize model:generate --name City --attributes name:String```
  
- Add an api in the city resource for getting all the airports of a city.
+ 
