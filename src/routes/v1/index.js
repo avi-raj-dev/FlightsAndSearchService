@@ -1,14 +1,17 @@
 const express = require('express');
 const CityController = require('../../controllers/city-controller');
+const FlightController= require('../../controllers/flight-controller');
 
 const router = express.Router();
 
-router.post('/', CityController.create);
-router.post('/bulk', CityController.Bulkcreate);
-router.delete('/:id', CityController.destroy);
-router.get('/:id', CityController.get);
-router.get('/', CityController.getAll);
-router.get('/:id/airports', CityController.getAirports);
-router.patch('/:id', CityController.update);
+router.post('/city', CityController.create);
+router.post('/city/bulk', CityController.Bulkcreate);
+router.delete('/city/:id', CityController.destroy);
+router.get('/city/:id', CityController.get);
+router.get('/city', CityController.getAll);
+router.get('/city/:id/airports', CityController.getAirports);
+router.patch('/city/:id', CityController.update);
+
+router.post('/flights', FlightController.create);
 
 module.exports = router;
