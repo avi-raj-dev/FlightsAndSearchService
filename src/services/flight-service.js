@@ -1,5 +1,5 @@
 const { FlightRepository, AirplaneRepository }= require('../repository/index');
-const { comapreTime }= require('../utils/helper');
+const { compareTime }= require('../utils/helper');
 
 class FlightService {
 
@@ -36,9 +36,9 @@ class FlightService {
         }
     }
 
-    async getFlightData(flightId){
+    async getAllFlightData(flightId){
         try{
-            const flight=await this.flightRepository.getFlight(flightId);
+            const flight=await this.flightRepository.getAllFlight(flightId);
             return flight;
         }
         catch(error){
